@@ -3,7 +3,7 @@ import CardProducto from "./producto/CardProducto";
 import { useEffect, useState } from "react";
 import { listarProductos } from "../../helpers/queries";
 
-const Inicio = () => {
+const Inicio = ({agregarAlCarrito}) => {
   const [productos, setProductos] = useState([]);
   const [terminoBusqueda, setTerminoBusqueda] = useState("");
   useEffect(() => {
@@ -57,6 +57,7 @@ const Inicio = () => {
             <CardProducto
               itemProducto={itemProducto}
               key={itemProducto._id}
+              agregarAlCarrito={agregarAlCarrito}
             ></CardProducto>
           ))
           :  <p>No hay productos disponibles</p>

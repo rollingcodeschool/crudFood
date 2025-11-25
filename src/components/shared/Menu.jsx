@@ -1,7 +1,7 @@
 import { Navbar, Container, Nav, Button } from "react-bootstrap";
 import { NavLink, Link, useNavigate } from "react-router";
 
-const Menu = ({ usuarioLogueado, setUsuarioLogueado }) => {
+const Menu = ({ usuarioLogueado, setUsuarioLogueado, carrito }) => {
   const navegacion = useNavigate();
   
   const logout = () => {
@@ -26,6 +26,7 @@ const Menu = ({ usuarioLogueado, setUsuarioLogueado }) => {
                 <NavLink to={"/administrador"} className={"nav-link"}>
                   Administrador
                 </NavLink>
+                  <NavLink className='nav-link' to={'/carrito'}>Carrito</NavLink>
                 <Button className={"nav-link"} variant="dark" onClick={logout}>
                   Logout
                 </Button>
